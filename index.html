@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171923"><title>BUGLAND｜失序心跳</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
@@ -19,6 +19,85 @@
 .portrait.heroine{display:none!important}
 .name-panel{max-width:900px}.name-hero{display:grid;grid-template-columns:minmax(180px, .8fr) 1fr;gap:30px;align-items:center;min-height:360px}.name-hero img{height:360px;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 28px #05060b)}.name-quote{font:15px/2 var(--serif);color:#e7d9f3;border-left:2px solid #b7a5d7;padding-left:16px;margin-top:28px}
 @media(max-width:700px){.portrait{height:60%!important;width:78%!important;right:-3%!important;bottom:26%!important;opacity:.95}.dialogue-wrap{bottom:12px}.dialogue{min-height:145px;padding:16px}.dialogue-text{font-size:14px}.name-hero{grid-template-columns:1fr;gap:10px}.name-hero img{height:230px;margin:auto}.name-panel{padding:20px}}
+
+
+/* 2.2 iPhone-first responsive layout */
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{min-height:100%;min-height:100dvh;overscroll-behavior:none;}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+@media (max-width:700px){
+  body{overflow:hidden;}
+  #root{min-height:100dvh;}
+  .screen{min-height:100dvh;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));align-items:center;}
+  .menu-layout{width:100%;max-width:440px;gap:18px;}
+  .eyebrow{font-size:9px;letter-spacing:.28em;}
+  .logo{font-size:clamp(40px,12vw,56px);letter-spacing:.09em;margin:14px 0 8px;}
+  .subtitle{font-size:9px;letter-spacing:.28em;margin-bottom:18px;}
+  .tagline{font-size:14px;line-height:1.9;}
+  .menu-list{width:100%;margin-top:22px;gap:9px;}
+  .menu-list .btn{padding:13px 16px;min-height:48px;}
+  .version{bottom:calc(8px + env(safe-area-inset-bottom));left:16px;}
+  .game-screen{min-height:100dvh;height:100dvh;padding:0;}
+  .scene{height:100dvh;min-height:0;width:100%;}
+  .scene-bg{background-position:center center;}
+  .scene-bg:after{background:linear-gradient(180deg,rgba(9,10,18,.22) 0%,rgba(9,10,18,.04) 34%,rgba(9,10,18,.2) 52%,rgba(9,10,18,.94) 73%);}
+  .scene-label{top:calc(12px + env(safe-area-inset-top));left:15px;font-size:8px;letter-spacing:.16em;}
+  .chapter-stamp{top:calc(32px + env(safe-area-inset-top));right:15px;font-size:11px;}
+  .chapter-stamp small{font-size:8px;margin-top:3px;}
+  .hud{top:calc(8px + env(safe-area-inset-top));left:auto;right:10px;transform:none;gap:5px;}
+  .hud .icon-btn{font-size:10px;padding:7px 9px;min-height:34px;backdrop-filter:blur(12px);}
+  .portrait{height:55%!important;width:min(92vw,440px)!important;right:-5%!important;left:auto!important;bottom:36%!important;opacity:1;}
+  .portrait img{object-fit:contain;object-position:center bottom;}
+  .portrait.heroine{width:82%!important;left:-8%!important;right:auto!important;bottom:36%!important;}
+  .dialogue-wrap{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 2px 9px;}
+  .stat{width:auto;min-width:0;font-size:9px;letter-spacing:.04em;}
+  .stat-top{gap:3px;margin-bottom:4px;white-space:nowrap;font-size:9px;}
+  .track{height:4px;border-radius:5px;}
+  .dialogue{min-height:0;padding:14px 15px 22px;border-radius:3px;max-height:26dvh;overflow-y:auto;overscroll-behavior:contain;}
+  .speaker{font-size:12px;margin-bottom:7px;}
+  .dialogue-text{font-size:14px;line-height:1.75;min-height:44px;overflow-wrap:anywhere;}
+  .next{right:13px;bottom:8px;font-size:9px;}
+  .choices{gap:7px;margin-top:8px;max-height:24dvh;overflow-y:auto;padding-bottom:2px;}
+  .choice{font-size:13px;line-height:1.55;padding:12px 13px;min-height:44px;border-radius:3px;}
+  .choice:hover{transform:none;}
+  .modal-back{padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));}
+  .modal{width:100%;max-width:520px;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:19px 16px;}
+  .modal-head h2{font-size:17px;}
+  .slot-grid{grid-template-columns:1fr;}
+  .slot{min-height:70px;padding:12px;}
+  .setting-row{gap:12px;font-size:11px;}
+  .setting-row input[type=range]{width:38%;}
+  .ending{padding:24px 4px;}
+  .ending h2{font-size:27px;line-height:1.5;}
+  .ending p{font-size:13px;line-height:1.9;}
+  .ending .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+  .row-btns .btn{min-height:46px;}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:90vw;text-align:center;}
+}
+@media (max-width:390px){
+  .portrait{height:51%!important;width:96%!important;bottom:39%!important;}
+  .dialogue{max-height:25dvh;padding:12px 13px 20px;}
+  .dialogue-text{font-size:13px;line-height:1.7;}
+  .hud .icon-btn{padding:6px 7px;font-size:9px;}
+  .stat-top{font-size:8px;}
+}
+@media (max-height:740px) and (max-width:700px){
+  .portrait{height:48%!important;bottom:40%!important;}
+  .dialogue{max-height:23dvh;}
+  .choices{max-height:21dvh;}
+}
+@media (orientation:landscape) and (max-height:500px){
+  body{overflow:auto;}
+  .game-screen,.scene{height:100dvh;min-height:420px;}
+  .portrait{height:83%!important;width:43%!important;right:5%!important;bottom:16%!important;}
+  .dialogue-wrap{left:3%;right:3%;bottom:8px;}
+  .dialogue{min-height:100px;padding:10px 15px;max-height:32dvh;}
+  .dialogue-text{font-size:12px;line-height:1.55;min-height:28px;}
+  .stats{justify-content:flex-start;margin-bottom:5px;}
+  .stat{width:110px;}
+  .hud{top:8px;left:50%;right:auto;transform:translateX(-50%);}
+}
 
 </style></head>
 <body><div class="app">
@@ -125,7 +204,18 @@ const chapters=[
 function renderMenu(){mode='menu';$('#root').innerHTML=`<section class="screen"><div class="menu-layout"><div><div class="eyebrow">A CYBER ROMANCE VISUAL NOVEL</div><h1 class="logo">BUGLAND</h1><div class="subtitle">失序心跳 · THE MISSING HEART</div><p class="tagline">“如果记忆可以被删除，那么心动，<br>是否也会成为无法修复的错误？”</p><div class="menu-list"><button class="btn primary" onclick="newGame()">开始游戏<small>NEW GAME / 创建你的角色</small></button><button class="btn" onclick="continueGame()">继续 / 读取存档<small>CONTINUE / LOAD</small></button><button class="btn" onclick="openSettings()">游戏设置<small>SETTINGS / SOUND & DISPLAY</small></button><button class="btn" onclick="showAbout()">制作手记<small>ABOUT THIS STORY</small></button></div></div><figure class="menu-card"><img src="assets/anthony-full.png" alt="Anthony 全身立绘"><figcaption>ANTHONY · 慎决司长官</figcaption></figure></div></section>`}
 function newGame(){S=defaultState();mode='create';$('#root').innerHTML=`<section class="screen"><div class="panel name-panel"><div class="eyebrow">IDENTITY REGISTRATION</div><h2 class="panel-title">在这个世界，如何称呼你？</h2><div class="panel-sub">你的名字会出现在对话、回忆与 Anthony 的私人称呼里。</div><div class="name-hero"><img src="assets/anthony-full.png" alt="Anthony 全身立绘"><div><div class="field"><label>女主姓名 / YOUR NAME</label><input id="heroName" maxlength="10" value="${S.name}" placeholder="输入你的名字"></div><p class="hint">建议使用 2–4 个汉字。你可以随时在新游戏中重新命名。</p><p class="name-quote">“名字。”他抬起眼，语气听不出情绪。<br>“我不喜欢对一个人，一直用‘喂’来称呼。”</p></div></div><div class="row-btns"><button class="btn" onclick="renderMenu()">返回</button><button class="btn primary" onclick="startStory()">确认姓名 · 开始旅程</button></div></div></section>`}
 function startStory(){S.name=$('#heroName').value.trim()||'林知夏';S.chapter=0;S.index=0;S.stats={初心:12,慕心:8,恋心:4};S.flags={};S.history=[];playTone(520,.13);renderGame();}
-function renderGame(){mode='game';let ch=chapters[S.chapter];if(!ch){showEnding();return}let beat=ch.beats[S.index];if(!beat){advanceChapter();return}let bg=ch.bg;let speaker=beat.sp;let portraitClass=speaker==='我'?'heroine':(speaker==='Anthony'?'':'none');$('#root').innerHTML=`<section class="game-screen"><div class="scene"><div class="scene-bg" style="background-image:url('assets/${bg}')"></div><div class="scene-label">BUGLAND <span> / ${ch.en}</span></div><div class="chapter-stamp">${ch.title}<small>CHAPTER ${String(S.chapter+1).padStart(2,'0')}</small></div><div class="hud"><button class="icon-btn" onclick="openSlots('save')">存档</button><button class="icon-btn" onclick="openSettings()">设置</button><button class="icon-btn" onclick="renderMenu()">标题</button></div><div class="portrait ${portraitClass}"><img src="assets/anthony-full.png" alt="Anthony"></div><div class="dialogue-wrap"><div class="stats">${['初心','慕心','恋心'].map(k=>`<div class="stat"><div class="stat-top"><span>${k}</span><span>${S.stats[k]} / 100</span></div><div class="track"><div class="fill" style="width:${S.stats[k]}%"></div></div></div>`).join('')}</div><div id="dialogueBox" class="dialogue" onclick="nextBeat()"><div class="speaker">${speaker==='我'?S.name:speaker}</div><div class="dialogue-text" id="dialogueText"></div><div class="next" id="nextHint">点击继续　⌄</div></div><div id="choiceBox" class="choices hidden"></div></div></div></section>`;let text=beat.t.replaceAll('{name}',S.name);typeText(text);if(beat.choices){$('#nextHint').classList.add('hidden');$('#dialogueBox').style.cursor='default';}else $('#dialogueBox').style.cursor='pointer';}
+
+function getAnthonyExpression(beat){
+  if(!beat || beat.sp!=='Anthony') return 'neutral';
+  const t=beat.t||'';
+  if(/怒|滚|不准|命令|危险|别再|闭嘴|警告/.test(t)) return 'angry';
+  if(/笑|有意思|很好|满意|轻笑|唇角/.test(t)) return 'smile';
+  if(/嫉妒|吃醋|占有|不许|只准|留下|别离开|我的/.test(t)) return 'jealous';
+  if(/害怕|忘记|记忆|疼|受伤|失去|恐惧|对不起/.test(t)) return 'hurt';
+  if(/暖|温柔|喜欢|心跳|靠近|牵|握住|想你|爱/.test(t)) return 'soft';
+  return 'neutral';
+}
+function renderGame(){mode='game';let ch=chapters[S.chapter];if(!ch){showEnding();return}let beat=ch.beats[S.index];if(!beat){advanceChapter();return}let bg=ch.bg;let speaker=beat.sp;let portraitClass=speaker==='我'?'heroine':(speaker==='Anthony'?'':'none');$('#root').innerHTML=`<section class="game-screen"><div class="scene"><div class="scene-bg" style="background-image:url('assets/${bg}')"></div><div class="scene-label">BUGLAND <span> / ${ch.en}</span></div><div class="chapter-stamp">${ch.title}<small>CHAPTER ${String(S.chapter+1).padStart(2,'0')}</small></div><div class="hud"><button class="icon-btn" onclick="openSlots('save')">存档</button><button class="icon-btn" onclick="openSettings()">设置</button><button class="icon-btn" onclick="renderMenu()">标题</button></div><div class="portrait ${portraitClass}"><img src="assets/anthony-${getAnthonyExpression(beat)}.jpg" alt="Anthony"></div><div class="dialogue-wrap"><div class="stats">${['初心','慕心','恋心'].map(k=>`<div class="stat"><div class="stat-top"><span>${k}</span><span>${S.stats[k]} / 100</span></div><div class="track"><div class="fill" style="width:${S.stats[k]}%"></div></div></div>`).join('')}</div><div id="dialogueBox" class="dialogue" onclick="nextBeat()"><div class="speaker">${speaker==='我'?S.name:speaker}</div><div class="dialogue-text" id="dialogueText"></div><div class="next" id="nextHint">点击继续　⌄</div></div><div id="choiceBox" class="choices hidden"></div></div></div></section>`;let text=beat.t.replaceAll('{name}',S.name);typeText(text);if(beat.choices){$('#nextHint').classList.add('hidden');$('#dialogueBox').style.cursor='default';}else $('#dialogueBox').style.cursor='pointer';}
 function typeText(text){clearInterval(typingTimer);fullText=text;shownText='';typing=true;let i=0;const speed=Math.max(8,75-S.settings.textSpeed);typingTimer=setInterval(()=>{i++;shownText=fullText.slice(0,i);let el=$('#dialogueText');if(el)el.textContent=shownText;if(i>=fullText.length){clearInterval(typingTimer);typing=false;showChoicesIfAny()}},speed)}
 function showChoicesIfAny(){let beat=chapters[S.chapter].beats[S.index];if(!beat.choices)return;let box=$('#choiceBox');if(!box)return;box.classList.remove('hidden');box.innerHTML=beat.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><em>✧ 0${i+1}</em>${c[0]}</button>`).join('');}
 function nextBeat(){if(mode!=='game')return;if(typing){clearInterval(typingTimer);typing=false;shownText=fullText;$('#dialogueText').textContent=fullText;showChoicesIfAny();return}let beat=chapters[S.chapter].beats[S.index];if(beat.choices)return;S.history.push({chapter:S.chapter,index:S.index});S.index++;if(S.chapter===6&&S.index>=chapters[S.chapter].beats.length){showEnding();return}renderGame();autoSave()}
